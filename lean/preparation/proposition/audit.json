@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both seeds are checked directly. The conjecture includes their oddness.",
+      "clause": "series-and-seeds",
+      "conclusion": "The seeds identify the normalization of the series in the OEIS entry.",
+      "definitions": "PowerSeries.coeff extracts the ordinary coefficient a(n).",
+      "dependencies": "The target uses Mathlib PowerSeries and its coefficient map.",
+      "hypotheses": "The coefficients at indices zero and one are prescribed as one.",
+      "nonvacuity": "The pinned generatingSeries has these seeds by generating_equation.",
+      "quantifiers": "A ranges over integer formal power series. Coefficients have natural-number indices.",
+      "scope_and_credit": "A397241 OFFSET 0, EXAMPLE, PARI initialization A=[1, 1], and the b-file give these initial values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first equation is at n=2. The n=0 and n=1 coefficients are fixed by the seeds.",
+      "clause": "diagonal-equation",
+      "conclusion": "This is the coefficient identity in A397241 NAME and FORMULA (1), with the displayed exponents and multipliers.",
+      "definitions": "The two coefficients use ordinary formal power series powers n and n+1, with the same extraction degree n.",
+      "dependencies": "generating_equation establishes this equation for the constructed series. generating_unique identifies any integer series with the same seeds and equations.",
+      "hypotheses": "The scalar n is cast to ℤ, so the subtraction and coefficient multiplication are in ℤ.",
+      "nonvacuity": "The residual has coefficient n²−(n−1)(n+1)=1 in the new coefficient a(n). The pinned existence and uniqueness lemmas formalize the recurrence.",
+      "quantifiers": "The equation is required at every natural n with 1 < n.",
+      "scope_and_credit": "Paul D. Hanna's A397241 defines the sequence by this normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices 0, 1 and 2 are included along with every greater index.",
+      "clause": "all-coefficients-odd",
+      "conclusion": "The affirmative proposition is oddness at all indices of the unique sequence.",
+      "definitions": "Odd is the standard integer oddness predicate.",
+      "dependencies": "The later TrureTuring proof uses generating_unique to rewrite the series and hanna_conjecture to prove each coefficient odd.",
+      "hypotheses": "The antecedent gives exactly the two seeds and the coefficient equation.",
+      "nonvacuity": "The independent Lean check proves existence and uniqueness and the equivalence with oddness of every coefficient of generatingSeries.",
+      "quantifiers": "Every normalized series and every natural index are quantified. A unique normalized series exists.",
+      "scope_and_credit": "Hanna added this first COMMENTS entry on 19 June 2026 in revision 3. Revision 12 retains it. The two subsequent congruence comments have their own bounds and conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "13f2c72094f6cad587f4b2fa4430788d1977ff9a0e5e94e65ce8a9250b1584c1",
+  "repository": "lean4human/L4H-20261208-220503-6BBC-HannaA397241AllOdd",
+  "reviewer_operation": "site-review-oIwpwSDJhKvTB4HSVTnjivfclt2kc5dfYctQP0Skq3E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS revision 3 history adds Hanna's first conjecture and the revision 12 record preserves it. NAME and FORMULA (1) supply the exact coefficient equation. OFFSET, the example, the PARI program and the b-file supply zero-based indexing and both seeds. The frozen English manuscript, the published Chinese text and the formal target carry the same domains and quantifiers. The pinned existence and uniqueness theorems identify the series for the source-to-target equivalence. The later full Lean proof fixes the upstream module and proves oddness at all indices. The adjacent comments concern separately stated congruence and asymptotic assertions.",
+  "source_digest": "4610cefed2fa99f6d8989de4458b94aa82fe4368f28817827c131a37f7f331e1",
+  "target_id": "proposition"
+}

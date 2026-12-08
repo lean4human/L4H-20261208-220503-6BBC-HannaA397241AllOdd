@@ -24,6 +24,30 @@
           "value": "该猜想确定了一个形式幂级数的模 $2$ 约化。定义方程中的指数随系数下标变化，约化后的级数是 $\\mathbb F_2[[x]]$ 中的几何级数 $\\sum_{n\\ge 0}x^n$。"
         }
       },
+      "review": {
+        "boundary_cases": "OFFSET, EXAMPLE, PARI and b-file confirm indexing and normalization. Oddness includes n=0 and n=1 as well as the indices governed by the equation.",
+        "correspondence": {
+          "conclusion": "All terms a(n) are odd for n≥0.",
+          "correspondence": "The bilingual manuscript agrees with the frozen target. Formulating the assertion for every normalized series is equivalent to stating it for the unique OEIS series because the normalized series exists and is unique.",
+          "definitions": "A is the ordinary formal power series over ℤ. A.coeff n is the nth term. NAME and FORMULA (1) give the diagonal equation.",
+          "hypotheses": "The sequence begins at index 0. a(0)=a(1)=1 and the equation holds for each n≥2.",
+          "reviewer": "site-review-oIwpwSDJhKvTB4HSVTnjivfclt2kc5dfYctQP0Skq3E",
+          "scope": "The first COMMENTS entry concerns oddness at every index. COMMENTS entries 2 and 3 ask the modulo 3 and modulo 4 assertions at n>2. Entries 4 and 5 concern the normalized asymptotic limit.",
+          "source_statement": "OEIS A397241, first COMMENTS entry, “Conjecture: all terms are odd.” It is added in revision 3 at 14:15:04 EDT on 19 June 2026 by Paul D. Hanna and retained in revision 12."
+        },
+        "dependencies": "The target imports Mathlib PowerSeries and integer parity. The full later proof uses the fixed TrureTuring declarations generating_unique and hanna_conjecture.",
+        "domains": "The coefficients and scalar operations are in ℤ. Natural indices represent exactly the nonnegative integer indices in the entry.",
+        "evidence": {
+          "audit_sha256": "37100d12df623d6142910342ac2d21289d038a55528a36e598c617600a1d65e3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "13f2c72094f6cad587f4b2fa4430788d1977ff9a0e5e94e65ce8a9250b1584c1"
+        },
+        "nonvacuity": "An independent Lean check against the frozen target establishes existence and uniqueness using the pinned generating_equation and generating_unique declarations.",
+        "preparer": "site-publication-d24965a60a1abb6e54c6909bc8fd6140276f1241",
+        "reviewer": "site-review-oIwpwSDJhKvTB4HSVTnjivfclt2kc5dfYctQP0Skq3E",
+        "source_sha256": "4610cefed2fa99f6d8989de4458b94aa82fe4368f28817827c131a37f7f331e1",
+        "target_digest": "155f441ebb80587cb434c34b59a46cb5eeabe8d9cf6507316da3b2e01a66ea26"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "d24965a60a1abb6e54c6909bc8fd6140276f1241",
         "sha256": "4610cefed2fa99f6d8989de4458b94aa82fe4368f28817827c131a37f7f331e1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "155f441ebb80587cb434c34b59a46cb5eeabe8d9cf6507316da3b2e01a66ea26"
     }
   }

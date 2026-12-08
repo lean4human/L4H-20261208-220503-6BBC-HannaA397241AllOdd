@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0} a(n)x^n$ be the formal power series over $\\mathbb Z$ defined by $a(0)=a(1)=1$",
+      "id": "series-and-seeds",
+      "lean_fragment": "def hannaA397241Normalized (A : PowerSeries ℤ) : Prop :=\n  coeff 0 A = 1 ∧ coeff 1 A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$n\\,[x^n]A(x)^n=(n-1)\\,[x^n]A(x)^{n+1}.$$",
+      "id": "diagonal-equation",
+      "lean_fragment": "∀ n : ℕ, 1 < n →\n      (n : ℤ) * coeff n (A ^ n) = ((n : ℤ) - 1) * coeff n (A ^ (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $a(n)$ odd for every integer $n\\ge 0$?",
+      "id": "all-coefficients-odd",
+      "lean_fragment": "∀ A : PowerSeries ℤ, hannaA397241Normalized A → ∀ n : ℕ, Odd (coeff n A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d24965a60a1abb6e54c6909bc8fd6140276f1241",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the first A397241 conjecture using the two OEIS seeds and the diagonal coefficient equation. Every coefficient of the resulting series is required to be odd.",
+      "credit": "Paul D. Hanna added the conjecture to OEIS A397241 comments in revision 3 on 19 June 2026. Revision 12 retains it. TrureTuring later proved it in DiagonalPowerRatioAllOdd at commit 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29.",
+      "motivation": "The diagonal power equation determines an integer series one coefficient at a time. Hanna asks whether its reduction modulo two is the all-ones geometric series.",
+      "statement": "Is $a(n)$ odd for every integer $n\\ge 0$?",
+      "title": "Hanna’s conjecture that every term of OEIS A397241 is odd"
+    },
+    "zh": {
+      "contribution": "冻结命题保留 OEIS 给出的两个初值和对角系数方程，断言由此确定的级数的每个系数都为奇数。",
+      "credit": "Paul D. Hanna 于 2026 年 6 月 19 日在 OEIS A397241 第 3 版加入这条猜想，第 12 版保留原句。后续完整形式化证明见 TrureTuring 固定提交 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29 的 DiagonalPowerRatioAllOdd。",
+      "motivation": "对角系数方程逐项确定一个整数级数。Hanna 问这个级数模二约化后是否为各项系数均为一的几何级数。",
+      "statement": "对每个整数 $n\\ge 0$，$a(n)$ 都是奇数吗？",
+      "title": "Hanna 的 OEIS A397241 全项奇性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-220503-6BBC-HannaA397241AllOdd",
+  "review_scope": {
+    "boundary_cases": "OFFSET, EXAMPLE, PARI and b-file confirm indexing and normalization. Oddness includes n=0 and n=1 as well as the indices governed by the equation.",
+    "correspondence": {
+      "conclusion": "All terms a(n) are odd for n≥0.",
+      "correspondence": "The bilingual manuscript agrees with the frozen target. Formulating the assertion for every normalized series is equivalent to stating it for the unique OEIS series because the normalized series exists and is unique.",
+      "definitions": "A is the ordinary formal power series over ℤ. A.coeff n is the nth term. NAME and FORMULA (1) give the diagonal equation.",
+      "hypotheses": "The sequence begins at index 0. a(0)=a(1)=1 and the equation holds for each n≥2.",
+      "reviewer": "site-review-oIwpwSDJhKvTB4HSVTnjivfclt2kc5dfYctQP0Skq3E",
+      "scope": "The first COMMENTS entry concerns oddness at every index. COMMENTS entries 2 and 3 ask the modulo 3 and modulo 4 assertions at n>2. Entries 4 and 5 concern the normalized asymptotic limit.",
+      "source_statement": "OEIS A397241, first COMMENTS entry, “Conjecture: all terms are odd.” It is added in revision 3 at 14:15:04 EDT on 19 June 2026 by Paul D. Hanna and retained in revision 12."
+    },
+    "dependencies": "The target imports Mathlib PowerSeries and integer parity. The full later proof uses the fixed TrureTuring declarations generating_unique and hanna_conjecture.",
+    "domains": "The coefficients and scalar operations are in ℤ. Natural indices represent exactly the nonnegative integer indices in the entry.",
+    "nonvacuity": "An independent Lean check against the frozen target establishes existence and uniqueness using the pinned generating_equation and generating_unique declarations.",
+    "preparer": "site-publication-d24965a60a1abb6e54c6909bc8fd6140276f1241",
+    "reviewer": "site-review-oIwpwSDJhKvTB4HSVTnjivfclt2kc5dfYctQP0Skq3E",
+    "source_sha256": "4610cefed2fa99f6d8989de4458b94aa82fe4368f28817827c131a37f7f331e1",
+    "target_digest": "155f441ebb80587cb434c34b59a46cb5eeabe8d9cf6507316da3b2e01a66ea26"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A397241, revision 3 (19 June 2026), first COMMENTS entry, “Conjecture: all terms are odd.” Revision 12 retains that comment. The NAME and FORMULA (1) give the defining equation, and OFFSET 0, EXAMPLE and the PARI program fix the starting index and the seeds.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the oddness conjecture in OEIS revision 3. TrureTuring’s DiagonalPowerRatioAllOdd establishes existence and uniqueness of the normalized integer series and proves oddness for every coefficient. Its proof identifies the reduction of the series modulo 2 with the all-ones geometric series.",
+    "revision": "d24965a60a1abb6e54c6909bc8fd6140276f1241",
+    "sha256": "4610cefed2fa99f6d8989de4458b94aa82fe4368f28817827c131a37f7f331e1"
+  },
+  "source_digest": "4610cefed2fa99f6d8989de4458b94aa82fe4368f28817827c131a37f7f331e1",
+  "sources": {
+    "README.md": {
+      "sha256": "4610cefed2fa99f6d8989de4458b94aa82fe4368f28817827c131a37f7f331e1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Basic\nimport Mathlib.Algebra.Ring.Int.Parity\n\nopen PowerSeries\n\n/-- The seeds and diagonal coefficient equation defining OEIS A397241. -/\ndef hannaA397241Normalized (A : PowerSeries ℤ) : Prop :=\n  coeff 0 A = 1 ∧ coeff 1 A = 1 ∧\n    ∀ n : ℕ, 1 < n →\n      (n : ℤ) * coeff n (A ^ n) = ((n : ℤ) - 1) * coeff n (A ^ (n + 1))\n\n/-- The first conjecture in the comments of OEIS A397241. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, hannaA397241Normalized A → ∀ n : ℕ, Odd (coeff n A)\n",
+    "state": "preparing",
+    "target_digest": "155f441ebb80587cb434c34b59a46cb5eeabe8d9cf6507316da3b2e01a66ea26"
+  },
+  "target_id": "proposition"
+}
