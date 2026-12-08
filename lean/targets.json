@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-220503-6BBC-HannaA397241AllOdd",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is $a(n)$ odd for every integer $n\\ge 0$?",
+          "title": "Hanna’s conjecture that every term of OEIS A397241 is odd",
+          "value": "The conjecture determines the reduction modulo 2 of a series defined by an equation whose exponent varies with the coefficient index. It gives the geometric series $\\sum_{n\\ge 0}x^n$ in $\\mathbb F_2[[x]]$."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，$a(n)$ 都是奇数吗？",
+          "title": "Hanna 的 OEIS A397241 全项奇性猜想",
+          "value": "该猜想确定了一个形式幂级数的模 $2$ 约化。定义方程中的指数随系数下标变化，约化后的级数是 $\\mathbb F_2[[x]]$ 中的几何级数 $\\sum_{n\\ge 0}x^n$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A397241, revision 3 (19 June 2026), first COMMENTS entry, “Conjecture: all terms are odd.” Revision 12 retains that comment. The NAME and FORMULA (1) give the defining equation, and OFFSET 0, EXAMPLE and the PARI program fix the starting index and the seeds.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the oddness conjecture in OEIS revision 3. TrureTuring’s DiagonalPowerRatioAllOdd establishes existence and uniqueness of the normalized integer series and proves oddness for every coefficient. Its proof identifies the reduction of the series modulo 2 with the all-ones geometric series.",
+        "revision": "d24965a60a1abb6e54c6909bc8fd6140276f1241",
+        "sha256": "4610cefed2fa99f6d8989de4458b94aa82fe4368f28817827c131a37f7f331e1"
+      },
+      "state": "preparing",
+      "target_digest": "155f441ebb80587cb434c34b59a46cb5eeabe8d9cf6507316da3b2e01a66ea26"
+    }
+  }
 }
